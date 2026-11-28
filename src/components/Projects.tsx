@@ -32,23 +32,24 @@ interface ProjectCard {
     back: { owner: string; projectId: string };
   };
   websiteLink?: string;
+  adminLink?: string;
   detailsId?: string;
 }
 
 const projects: ProjectCard[] = [
-  {
-    title: "XP Academy",
-    image: "/academy/cover.png",
-    websiteLink: "https://academy.houssameddine.dev",
-    playStoreComingSoon: true,
-    appStoreComingSoon: true,
-  },
   {
     title: "Nouba Plus",
     image: "/noubaplus.png",
     playStore: "https://play.google.com/store/apps/details?id=com.noubaplus.app",
     appStoreComingSoon: true,
     websiteLink: "https://noubaplus.com/",
+  },
+  {
+    title: "XP Academy",
+    image: "/academy/cover.png",
+    websiteLink: "https://academy.houssameddine.dev",
+    playStoreComingSoon: true,
+    appStoreComingSoon: true,
   },
   {
     title: "massalah (مسلة)",
@@ -77,6 +78,32 @@ const projects: ProjectCard[] = [
     themeColor: "rgb(201, 145, 92)",
     playStore: "https://play.google.com/store/apps/details?id=com.courassy.app",
     websiteLink: "https://courassy.com/",
+  },
+  {
+    title: "Siftni (Passenger & Driver)",
+    image: "/siftni/cover.png",
+    playStore:
+      "https://play.google.com/store/apps/details?id=app.siftni.passenger",
+    closedTesting: {
+      groupUrl: "https://groups.google.com/g/siftni",
+      video: "/siftni/join-test.mp4",
+      poster: "/siftni/join-test-poster.jpg",
+      apps: [
+        {
+          name: "Siftni · Passenger",
+          playStore:
+            "https://play.google.com/store/apps/details?id=app.siftni.passenger",
+        },
+        {
+          name: "Siftni Driver · Driver",
+          playStore:
+            "https://play.google.com/store/apps/details?id=app.siftni.driver",
+        },
+      ],
+    },
+    appStoreComingSoon: true,
+    websiteLink: "https://siftni.houssameddine.dev",
+    adminLink: "https://siftni-admin.houssameddine.dev",
   },
   {
     title: "Rapidoo",
@@ -467,6 +494,17 @@ function ProjectCardComponent({ project }: { project: ProjectCard }) {
               >
                 <i className="fas fa-globe text-base group-hover:rotate-12 transition-transform"></i>
                 <span>Website</span>
+              </a>
+            )}
+            {project.adminLink && (
+              <a
+                href={project.adminLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 dark:bg-slate-600 text-white text-xs font-semibold no-underline hover:bg-slate-900 dark:hover:bg-slate-500 transition-all duration-200 shadow-md hover:shadow-lg hover:scale-105 group"
+              >
+                <i className="fas fa-user-shield text-base group-hover:scale-110 transition-transform"></i>
+                <span>Admin</span>
               </a>
             )}
             {project.playStore && !project.closedTesting && (

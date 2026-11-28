@@ -6,6 +6,8 @@ export interface ClosedTesting {
   groupUrl: string;
   video: string;
   poster?: string;
+  // Several apps in one closed test (e.g. passenger + driver). Defaults to the card's own Play link.
+  apps?: { name: string; playStore: string }[];
 }
 
 // Google Play's web opt-in page for a closed test, built from the store link's package id.
@@ -26,6 +28,8 @@ export default function JoinTestDialog({
   onClose: () => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const apps = closedTesting.apps ?? [{ name: title, playStore }];
+  const multi = apps.length > 1;
 
   // Start the guide with sound; if the browser blocks that, fall back to muted playback.
   useEffect(() => {
@@ -87,7 +91,8 @@ export default function JoinTestDialog({
         <div className="p-5 sm:p-6 space-y-4">
           <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
             {title} is in closed testing on Google Play. Join the testers group
-            first, and the app becomes available to your Google account.
+            first, and {multi ? "the apps become" : "the app becomes"} available
+            to your Google account.
           </p>
           <ol className="space-y-3">
             <li className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-4">
@@ -121,32 +126,58 @@ export default function JoinTestDialog({
                   Install from Google Play
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Open the store link with that same account, then tap Install.
+                  {multi
+                    ? "Open the app you need with that same account, then tap Install."
+                    : "Open the store link with that same account, then tap Install."}
                 </p>
               </div>
-              <a
-                href={playStore}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-linear-to-r from-emerald-500 to-teal-600 text-white text-sm font-semibold no-underline hover:from-emerald-600 hover:to-teal-700 transition-all duration-200 shrink-0"
-              >
-                <i className="fab fa-google-play"></i>
-                Open in Google Play
-              </a>
+              <div className="flex flex-col gap-2 shrink-0">
+                {apps.map((app) => (
+                  <a
+                    key={app.playStore}
+                    href={app.playStore}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-linear-to-r from-emerald-500 to-teal-600 text-white text-sm font-semibold no-underline hover:from-emerald-600 hover:to-teal-700 transition-all duration-200"
+                  >
+                    <i className="fab fa-google-play"></i>
+                    {multi ? app.name : "Open in Google Play"}
+                  </a>
+                ))}
+              </div>
             </li>
           </ol>
           <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
             <i className="fas fa-circle-info mr-1"></i>
             App not showing? Check that Google Play is signed in with the same
             account, wait a few minutes, then reopen the link, or{" "}
-            <a
-              href={optInUrl(playStore)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-emerald-600 dark:text-emerald-400 underline"
-            >
-              opt in on the web
-            </a>
+            {multi ? (
+              <>
+                opt in on the web:
+                {apps.map((app, i) => (
+                  <span key={app.playStore}>
+                    {i === 0 ? " " : ", "}
+                    <a
+                      href={optInUrl(app.playStore)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-emerald-600 dark:text-emerald-400 underline"
+                    >
+                      {app.name}
+                    </a>
+                  </span>
+                ))}
+              </>
+            ) : (
+              <a
+                href={optInUrl(playStore)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-emerald-600 dark:text-emerald-400 underline"
+              >
+                opt in on the web
+              </a>
+            )}
             .
           </p>
         </div>
