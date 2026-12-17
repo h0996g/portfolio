@@ -8,6 +8,8 @@ export interface ClosedTesting {
   poster?: string;
   // Several apps in one closed test (e.g. passenger + driver). Defaults to the card's own Play link.
   apps?: { name: string; playStore: string }[];
+  // Show opting in on the web as its own step, between joining the group and installing.
+  optInStep?: boolean;
 }
 
 // Google Play's web opt-in page for a closed test, built from the store link's package id.
@@ -91,8 +93,9 @@ export default function JoinTestDialog({
         <div className="p-5 sm:p-6 space-y-4">
           <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
             {title} is in closed testing on Google Play. Join the testers group
-            first, and {multi ? "the apps become" : "the app becomes"} available
-            to your Google account.
+            {closedTesting.optInStep ? " and then the test" : " first"}, and{" "}
+            {multi ? "the apps become" : "the app becomes"} available to your
+            Google account.
           </p>
           <ol className="space-y-3">
             <li className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-4">
@@ -117,9 +120,39 @@ export default function JoinTestDialog({
                 Join Google Group
               </a>
             </li>
+            {closedTesting.optInStep && (
+              <li className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-4">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-sm font-bold text-white">
+                  2
+                </span>
+                <div className="flex-1">
+                  <p className="font-semibold text-gray-900 dark:text-white">
+                    Join the test
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Open the testing page with that same account, then tap Become
+                    a tester.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2 shrink-0">
+                  {apps.map((app) => (
+                    <a
+                      key={app.playStore}
+                      href={optInUrl(app.playStore)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-semibold no-underline hover:bg-gray-700 dark:hover:bg-gray-200 transition-colors duration-200"
+                    >
+                      <i className="fas fa-flask"></i>
+                      {multi ? app.name : "Become a tester"}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            )}
             <li className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-4">
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-sm font-bold text-white">
-                2
+                {closedTesting.optInStep ? 3 : 2}
               </span>
               <div className="flex-1">
                 <p className="font-semibold text-gray-900 dark:text-white">
@@ -150,35 +183,42 @@ export default function JoinTestDialog({
           <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
             <i className="fas fa-circle-info mr-1"></i>
             App not showing? Check that Google Play is signed in with the same
-            account, wait a few minutes, then reopen the link, or{" "}
-            {multi ? (
-              <>
-                opt in on the web:
-                {apps.map((app, i) => (
-                  <span key={app.playStore}>
-                    {i === 0 ? " " : ", "}
-                    <a
-                      href={optInUrl(app.playStore)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-emerald-600 dark:text-emerald-400 underline"
-                    >
-                      {app.name}
-                    </a>
-                  </span>
-                ))}
-              </>
+            account, wait a few minutes, then reopen the link
+            {closedTesting.optInStep ? (
+              "."
             ) : (
-              <a
-                href={optInUrl(playStore)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-emerald-600 dark:text-emerald-400 underline"
-              >
-                opt in on the web
-              </a>
+              <>
+                , or{" "}
+                {multi ? (
+                  <>
+                    opt in on the web:
+                    {apps.map((app, i) => (
+                      <span key={app.playStore}>
+                        {i === 0 ? " " : ", "}
+                        <a
+                          href={optInUrl(app.playStore)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-emerald-600 dark:text-emerald-400 underline"
+                        >
+                          {app.name}
+                        </a>
+                      </span>
+                    ))}
+                  </>
+                ) : (
+                  <a
+                    href={optInUrl(playStore)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-emerald-600 dark:text-emerald-400 underline"
+                  >
+                    opt in on the web
+                  </a>
+                )}
+                .
+              </>
             )}
-            .
           </p>
         </div>
       </div>

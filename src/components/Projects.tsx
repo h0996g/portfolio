@@ -177,6 +177,20 @@ const projects: ProjectCard[] = [
       "https://apps.apple.com/cm/app/naqlax-driver/id6753668968?l=en-GB",
   },
   {
+    title: "Swardi (صواردي)",
+    image: "/swardi/cover.png",
+    playStore:
+      "https://play.google.com/store/apps/details?id=com.houssameddineguechi.swardi",
+    closedTesting: {
+      groupUrl: "https://groups.google.com/g/swardi",
+      video: "/swardi/join-test.mp4",
+      poster: "/swardi/join-test-poster.jpg",
+      optInStep: true,
+    },
+    appStoreComingSoon: true,
+    websiteLink: "https://swardi.houssameddine.dev",
+  },
+  {
     title: "Ajr",
     image: "/ADKAR0.png",
     playStore: "https://play.google.com/store/apps/details?id=com.ajr.app",
