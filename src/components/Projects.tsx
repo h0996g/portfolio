@@ -23,6 +23,7 @@ interface ProjectCard {
   inProgress?: boolean;
   appStore?: string;
   appStoreComingSoon?: boolean;
+  appStoreDisabled?: boolean;
   playStore?: string;
   playStoreComingSoon?: boolean;
   closedTesting?: ClosedTesting;
@@ -165,16 +166,15 @@ const projects: ProjectCard[] = [
   {
     title: "Naqlax",
     image: "/naqlax/cover-user.jpg",
-    playStore: "https://play.google.com/store/apps/details?id=com.naqlax",
-    appStore: "https://apps.apple.com/cm/app/naqlax/id6753671505?l=en-GB",
+    playStore: "https://play.google.com/store/apps/details?id=com.naqlax.client",
+    appStoreDisabled: true,
     detailsId: "naqlax-app",
   },
   {
     title: "Naqlax Driver",
     image: "/naqlax/cover-driver.jpg",
-    playStore: "https://play.google.com/store/apps/details?id=com.naqladriver",
-    appStore:
-      "https://apps.apple.com/cm/app/naqlax-driver/id6753668968?l=en-GB",
+    playStore: "https://play.google.com/store/apps/details?id=com.naqlax.driver",
+    appStoreDisabled: true,
   },
   {
     title: "Swardi (صواردي)",
@@ -561,6 +561,15 @@ function ProjectCardComponent({ project }: { project: ProjectCard }) {
                 <i className="fab fa-apple text-lg group-hover:scale-110 transition-transform"></i>
                 <span>App Store</span>
               </a>
+            )}
+            {project.appStoreDisabled && (
+              <button
+                disabled
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-xs font-semibold cursor-not-allowed border-0"
+              >
+                <i className="fab fa-apple text-lg"></i>
+                <span>App Store</span>
+              </button>
             )}
             {project.appStoreComingSoon && (
               <button

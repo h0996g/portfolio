@@ -23,6 +23,7 @@ interface ProjectData {
   playstoreLink?: string;
   playstoreComingSoon?: boolean;
   appstoreLink?: string;
+  appstoreDisabled?: boolean;
   websiteLink?: string;
   githubLink?: string;
   githubLinkFront?: { owner: string; projectId: string } | null;
@@ -114,8 +115,8 @@ const projectsData: Record<string, ProjectData> = {
       },
     ],
     screenshots: Array.from({ length: 8 }, (_, i) => `/naqlax/${i + 1}.png`),
-    playstoreLink: "https://play.google.com/store/apps/details?id=com.naqlax",
-    appstoreLink: "https://apps.apple.com/cm/app/naqlax/id6753671505?l=en-GB",
+    playstoreLink: "https://play.google.com/store/apps/details?id=com.naqlax.client",
+    appstoreDisabled: true,
   },
   "memory-card-game": {
     title: "Memory Card Game",
@@ -815,6 +816,20 @@ function DetailsContent() {
                     <div className="flex flex-col items-start leading-tight">
                       <span className="text-[10px] opacity-90">GET IT ON</span>
                       <span className="text-sm font-semibold">Google Play</span>
+                    </div>
+                  </button>
+                )}
+                {project.appstoreDisabled && (
+                  <button
+                    disabled
+                    className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 w-full cursor-not-allowed border-0"
+                  >
+                    <i className="fab fa-apple text-2xl"></i>
+                    <div className="flex flex-col items-start leading-tight">
+                      <span className="text-[10px] opacity-90">
+                        Download on the
+                      </span>
+                      <span className="text-sm font-semibold">App Store</span>
                     </div>
                   </button>
                 )}
