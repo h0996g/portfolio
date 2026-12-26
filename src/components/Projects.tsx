@@ -68,6 +68,19 @@ const projects: ProjectCard[] = [
       "https://play.google.com/store/apps/details?id=com.endpointsoft.masallah_provider",
   },
   {
+    title: "Naqlax",
+    image: "/naqlax/cover-user.jpg",
+    playStore: "https://play.google.com/store/apps/details?id=com.naqlax.client",
+    appStoreDisabled: true,
+    detailsId: "naqlax-app",
+  },
+  {
+    title: "Naqlax Driver",
+    image: "/naqlax/cover-driver.jpg",
+    playStore: "https://play.google.com/store/apps/details?id=com.naqlax.driver",
+    appStoreDisabled: true,
+  },
+  {
     title: "Feedback",
     image: "/Feedback.png",
     websiteLink: "https://endpointsoft.com/feedback/",
@@ -79,6 +92,14 @@ const projects: ProjectCard[] = [
     themeColor: "rgb(201, 145, 92)",
     playStore: "https://play.google.com/store/apps/details?id=com.courassy.app",
     websiteLink: "https://courassy.com/",
+  },
+  {
+    title: "Dalil Umrah App",
+    image: "/umrah-client/cover.png",
+    playStore:
+      "https://play.google.com/store/apps/details?id=com.dalilumrah.app",
+    appStore: "https://apps.apple.com/dz/app/dalil-umrah/id6827456246",
+    websiteLink: "https://dalilumrah.com/ar",
   },
   {
     title: "Siftni (Passenger & Driver)",
@@ -154,27 +175,6 @@ const projects: ProjectCard[] = [
     appStore: "https://apps.apple.com/us/app/navrestaurant/id6751362901",
     playStore:
       "https://play.google.com/store/apps/details?id=com.sarlkig.NavRestaurant",
-  },
-  {
-    title: "Dalil Umrah App",
-    image: "/umrah-client/cover.png",
-    playStore:
-      "https://play.google.com/store/apps/details?id=com.dalilumrah.app",
-    appStore: "https://apps.apple.com/dz/app/dalil-umrah/id6827456246",
-    websiteLink: "https://dalilumrah.com/ar",
-  },
-  {
-    title: "Naqlax",
-    image: "/naqlax/cover-user.jpg",
-    playStore: "https://play.google.com/store/apps/details?id=com.naqlax.client",
-    appStoreDisabled: true,
-    detailsId: "naqlax-app",
-  },
-  {
-    title: "Naqlax Driver",
-    image: "/naqlax/cover-driver.jpg",
-    playStore: "https://play.google.com/store/apps/details?id=com.naqlax.driver",
-    appStoreDisabled: true,
   },
   {
     title: "Swardi (صواردي)",
